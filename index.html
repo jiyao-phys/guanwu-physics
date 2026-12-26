@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="大学物理交互可视化：静电场、电偶极子、导体、电容器、磁场、电磁感应与量子物理，共19个主题。支持本地离线学习。">
+  <title>观物 · 大学物理交互学习</title>
+  <link rel="stylesheet" href="assets/styles.css?v=4.3.2">
+</head>
+<body class="single-view">
+  <a class="skip-link" href="#main">跳到学习内容</a>
+  <aside class="sidebar" aria-label="课程导航">
+    <a class="brand" href="#home" aria-label="观物，返回学习首页"><span class="brand-mark">ϕ</span><span>观物<small>物理可视化学习</small></span></a>
+    <div class="nav-caption">学习目录 <span id="topic-count">19 个主题</span></div>
+    <nav id="topic-nav"></nav>
+    <div class="course-signature"><img src="assets/ji-yao.png" alt="Ji Yao" width="1854" height="848"></div>
+  </aside>
+  <div class="page">
+    <header class="topbar">
+      <a class="mobile-brand" href="#home">ϕ 观物</a>
+      <div class="breadcrumb" id="breadcrumb">大学物理 <span>/</span> 学习首页</div>
+      <div class="top-actions"><span class="header-label">交互演示</span><button class="icon-button" id="fullscreen" title="全屏显示" aria-label="全屏显示">⛶</button></div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="page-footer"><span>电磁学与近代物理 · 交互可视化</span><span>返回 PPT：Alt+Tab <span class="desktop-only"> · 网页切换不控制 PPT 页码</span></span></footer>
+  </div>
+  <div class="toast" role="status" id="toast"></div>
+  <noscript>本学习页面需要浏览器启用 JavaScript。推荐使用 Edge 或 Chrome。</noscript>
+  <script src="assets/physics.js?v=4.3.2"></script>
+  <script src="assets/app.js?v=4.3.3"></script>
+</body>
+</html>
