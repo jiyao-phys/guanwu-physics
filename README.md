@@ -8,9 +8,11 @@
 
 ## 怎么打开
 
-**带去上课**　[下载单文件版](https://github.com/jiyao-phys/guanwu-physics/raw/refs/heads/main/大学物理交互学习_单文件版.html)，用浏览器打开就能用。只需拷贝这一个 HTML 文件，教室里没网也能演示。
+[下载课件（ZIP）](https://github.com/jiyao-phys/guanwu-physics/archive/refs/heads/main.zip)
 
-**想改一改**　下载仓库并解压，打开 `index.html`。把它和 `assets` 目录放在一起即可，无需安装依赖。单文件版是独立副本，修改源码后不会自动更新。
+**带去上课**　解压后，双击 `大学物理交互学习_单文件版.html`。往教室电脑上拷贝时，只带这一个文件就够了，没网也能用。
+
+**想改一改**　用浏览器打开 `index.html`，把它和 `assets` 目录放在一起即可，无需安装依赖。单文件版是独立副本，修改源码后不会自动更新。
 
 ## 还可以试试
 
