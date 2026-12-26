@@ -2,7 +2,7 @@
 'use strict';
 const P=window.Physics, $=function(q){return document.querySelector(q);}, $$=function(q){return Array.from(document.querySelectorAll(q));};
 const BLUE='#1763a6',ORANGE='#c46935',INK='#16354a',MUTED='#708697',GREEN='#23745e';
-const blackbodyTopic={id:'blackbody',title:'黑体辐射与能量子',en:'BLACKBODY RADIATION',category:'早期量子论',tags:['黑体辐射','普朗克能量子假设'],desc:'黑体辐射的温度规律与能量量子化',minutes:'约 7 分钟',question:'谱峰所在波段，能否直接决定人眼看到的颜色？',model:'理想黑体的波长光谱辐出度；真实物体只作相同温度的黑体近似。颜色为宽带发光示意，不作色度校准。',formula:'',statement:''};
+const blackbodyTopic={id:'blackbody',title:'黑体辐射与能量子',en:'BLACKBODY RADIATION',category:'早期量子论',tags:['黑体辐射','普朗克能量子假设'],desc:'黑体辐射光谱与普朗克能量子假设',minutes:'约 7 分钟',question:'谱峰所在波段，能否直接决定人眼看到的颜色？',model:'理想黑体的波长光谱辐出度；真实物体只作相同温度的黑体近似。颜色为宽带发光示意，不作色度校准。',formula:'',statement:''};
 const blackbodyPresets=[
  {id:'sun',name:'太阳表面',temperature:5800,color:'#c46935',note:'以太阳光球层的有效温度近似。'},
  {id:'filament',name:'白炽灯丝',temperature:2800,color:'#9267a6',note:'观察白炽灯丝在可见光和红外波段的辐射。'},
@@ -14,54 +14,54 @@ const blackbodyPresets=[
 const extraTopics=[
  {id:'biot',title:'毕奥–萨伐尔定律',en:'BIOT–SAVART LAW',category:'稳恒磁场',
   tags:['毕奥萨法尔定律','比奥萨法尔定律','毕奥萨伐尔定律','电流元','圆形电流','直导线'],
-  desc:'从一个电流元到整条导线的磁场',minutes:'约 8 分钟',
+  desc:'直线电流与圆形电流的磁场计算',minutes:'约 8 分钟',
   question:'直导线和圆形电流的磁场分别怎样叠加？',
   formula:'<span>d<span class="vec">B</span> = (μ₀I / 4π) (d<span class="vec">ℓ</span> × <span class="vec">r</span>) / r³</span>',
   statement:'径矢从电流元指向 P。沿导线积分，求 P 点的合磁场。'},
  {id:'coil',title:'磁场中的载流线圈',en:'MAGNETIC DIPOLE',category:'磁偶极子',
   tags:['磁场对载流线圈的作用','磁矩','力矩','取向势能','磁偶极子','带电线圈'],minutes:'约 6 分钟',
-  desc:'载流线圈各边的安培力、磁力矩与磁势能',
+  desc:'载流线圈的受力、磁力矩与磁势能',
   question:'线圈所受的合力为零，为什么还会转动？',
   formula:'<span><span class="vec">m</span> = NIS <span class="vec">n</span>，<span class="vec">τ</span> = <span class="vec">m</span> × <span class="vec">B</span></span>',
   statement:'磁矩垂直于线圈平面，方向由电流的右手螺旋定则确定。从转轴上方看，θ 从磁场方向量到磁矩方向，逆时针为正。'},
  {id:'inductance',title:'自感与互感',en:'SELF & MUTUAL INDUCTANCE',category:'电磁感应',
   tags:['磁场的能量','磁场能量','储能','自感电动势','互感电动势','磁通链','螺线管'],minutes:'约 7 分钟',
-  desc:'线圈的储能、放电与两线圈间的磁耦合',question:'电流很大时，感应电动势一定很大吗？',
+  desc:'线圈的磁场能量、自感电动势与互感电动势',question:'电流很大时，感应电动势一定很大吗？',
   formula:'<span>ℰ<sub>自</sub> = −d(LI₁)/dt</span><span>ℰ<sub>互</sub> = −d(MI₁)/dt</span>',
   statement:'电流改变自身的磁通链时产生自感电动势。它在另一线圈中产生的磁通链变化时，另一线圈中出现互感电动势。'},
  {id:'compton',title:'康普顿散射',en:'COMPTON SCATTERING',category:'早期量子论',
   tags:['康普顿效应','散射角','反冲电子','光子动量'],minutes:'约 6 分钟',
-  desc:'散射角与光子波长的变化',question:'散射角和入射波长分别怎样影响波长改变量？',
+  desc:'散射角与光子波长增量的关系',question:'散射角和入射波长分别怎样影响波长改变量？',
   formula:'<span>Δλ = λ′ − λ₀ = <span class="cp-expression">(h / mₑc)(1 − cos θ)</span></span>',
   statement:'光子与初始静止的自由电子碰撞时，散射角 θ 决定波长增量。电子的康普顿波长为 λc = h/(mₑc)。'},
- {id:'efield',title:'电场与电场叠加',en:'ELECTRIC FIELD',category:'静电场',tags:['电场强度','电场强度的叠加原理'],desc:'孤立电荷与连续电荷体的叠加处理',minutes:'约 5 分钟',question:'场强相加时，要比较数值还是矢量？',model:'真空中的点电荷与连续带电体。点电荷的观测位置避开电荷本身。',formula:'<span><span class="vec">E</span> = Σ<span class="vec">E</span><sub>i</sub></span><span>E<sub>i</sub> = |q<sub>i</sub>|/(4πε₀r<sub>i</sub>²)</span>',statement:'各点电荷在 P 点产生的电场按矢量相加。正电荷的场背离电荷，负电荷的场指向电荷。'},
- {id:'potential',title:'电势与静电场的功',en:'ELECTRIC POTENTIAL',category:'静电场',tags:['电势','静电场的环路定理'],desc:'电势的空间变化与静电场力做功',minutes:'约 6 分钟',question:'从同一个起点到同一个终点，走不同路径会改变静电场力的功吗？',model:'理想平行板间的匀强静电场，固定右板为电势零点。',formula:'<span>W<sub>AB</sub> = q₀(V<sub>A</sub> − V<sub>B</sub>)</span><span><span class="vec">E</span> = −∇V</span>',statement:'静电场力做功与路径无关。等势线与电场线正交，电场指向电势降低的方向。'},
- {id:'dipole',title:'电偶极子',en:'ELECTRIC DIPOLE',category:'静电场',tags:['电偶极矩','外加电场','力矩','取向稳定性'],desc:'匀强电场中的力矩与取向稳定性',minutes:'约 6 分钟',
+ {id:'efield',title:'电场与电场叠加',en:'ELECTRIC FIELD',category:'静电场',tags:['电场强度','电场强度的叠加原理'],desc:'点电荷与连续带电体的电场计算',minutes:'约 5 分钟',question:'场强相加时，要比较数值还是矢量？',model:'真空中的点电荷与连续带电体。点电荷的观测位置避开电荷本身。',formula:'<span><span class="vec">E</span> = Σ<span class="vec">E</span><sub>i</sub></span><span>E<sub>i</sub> = |q<sub>i</sub>|/(4πε₀r<sub>i</sub>²)</span>',statement:'各点电荷在 P 点产生的电场按矢量相加。正电荷的场背离电荷，负电荷的场指向电荷。'},
+ {id:'potential',title:'电势与静电场的功',en:'ELECTRIC POTENTIAL',category:'静电场',tags:['电势','静电场的环路定理'],desc:'电势差与静电场力的功',minutes:'约 6 分钟',question:'从同一个起点到同一个终点，走不同路径会改变静电场力的功吗？',model:'理想平行板间的匀强静电场，固定右板为电势零点。',formula:'<span>W<sub>AB</sub> = q₀(V<sub>A</sub> − V<sub>B</sub>)</span><span><span class="vec">E</span> = −∇V</span>',statement:'静电场力做功与路径无关。等势线与电场线正交，电场指向电势降低的方向。'},
+ {id:'dipole',title:'电偶极子',en:'ELECTRIC DIPOLE',category:'静电场',tags:['电偶极矩','外加电场','力矩','取向稳定性'],desc:'电偶极子在匀强电场中的力矩与平衡',minutes:'约 6 分钟',
   formula:'<span><span class="vec">p</span> = q<span class="vec">d</span></span><span><span class="vec">τ</span> = <span class="vec">p</span> × <span class="vec">E</span></span>',statement:'电偶极矩从负电荷指向正电荷。匀强电场中的两端受力等大反向，合力为零，力矩随偶极取向改变。'},
- {id:'conductor',title:'静电场中的导体',en:'CONDUCTORS',category:'静电平衡与屏蔽',tags:['静电平衡','静电感应','空腔导体','接地','静电屏蔽'],desc:'从带电导体到空腔内外的静电屏蔽',minutes:'约 7 分钟',question:'电场能穿过封闭的金属壳吗？',model:'球形导体处于静电平衡，空腔与球面同心。'},
- {id:'induction',title:'法拉第电磁感应定律',en:'FARADAY’S LAW',category:'电磁感应',tags:['磁铁','线圈','楞次定律','磁通量','感应电流'],desc:'拖动磁铁，观察磁通量变化与感应电流',minutes:'约 6 分钟',question:'磁铁停在线圈内，电流计还会偏转吗？',formula:'<span>ℰ = −N dΦ/dt</span><span>Φ = ∫<sub>S</sub> <span class="vec">B</span> · d<span class="vec">S</span></span>',statement:'磁通量变化越快，感应电动势的绝对值越大。负号体现楞次定律。'},
- {id:'emf',title:'动生电动势与感生电动势',en:'MOTIONAL & INDUCED EMF',category:'电磁感应',tags:['导体棒','运动电荷','感生电场','涡旋电场','螺线管'],desc:'运动的导体棒与变化磁场中的闭合电场线',minutes:'约 8 分钟',question:'拿走导线，感生电场还存在吗？',formula:'<span>ℰ<sub>动</sub> = ∮ (<span class="vec">v</span> × <span class="vec">B</span>) · d<span class="vec">ℓ</span></span><span>ℰ<sub>感</sub> = ∮ <span class="vec">E</span><sub>感</sub> · d<span class="vec">ℓ</span></span>',statement:'导体在磁场中运动可产生动生电动势。随时间变化的磁场激发感生电场，沿闭合路径可产生感生电动势。'},
+ {id:'conductor',title:'静电场中的导体',en:'CONDUCTORS',category:'静电平衡与屏蔽',tags:['静电平衡','静电感应','空腔导体','接地','静电屏蔽'],desc:'静电平衡、静电感应与静电屏蔽',minutes:'约 7 分钟',question:'电场能穿过封闭的金属壳吗？',model:'球形导体处于静电平衡，空腔与球面同心。'},
+ {id:'induction',title:'法拉第电磁感应定律',en:'FARADAY’S LAW',category:'电磁感应',tags:['磁铁','线圈','楞次定律','磁通量','感应电流'],desc:'磁通量的变化率与感应电动势',minutes:'约 6 分钟',question:'磁铁停在线圈内，电流计还会偏转吗？',formula:'<span>ℰ = −N dΦ/dt</span><span>Φ = ∫<sub>S</sub> <span class="vec">B</span> · d<span class="vec">S</span></span>',statement:'磁通量变化越快，感应电动势的绝对值越大。负号体现楞次定律。'},
+ {id:'emf',title:'动生电动势与感生电动势',en:'MOTIONAL & INDUCED EMF',category:'电磁感应',tags:['导体棒','运动电荷','感生电场','涡旋电场','螺线管'],desc:'运动导体的电动势与感生电场',minutes:'约 8 分钟',question:'拿走导线，感生电场还存在吗？',formula:'<span>ℰ<sub>动</sub> = ∮ (<span class="vec">v</span> × <span class="vec">B</span>) · d<span class="vec">ℓ</span></span><span>ℰ<sub>感</sub> = ∮ <span class="vec">E</span><sub>感</sub> · d<span class="vec">ℓ</span></span>',statement:'导体在磁场中运动可产生动生电动势。随时间变化的磁场激发感生电场，沿闭合路径可产生感生电动势。'},
  {id:'photoelectric',title:'光电效应',en:'PHOTOELECTRIC EFFECT',category:'早期量子论',tags:['光电效应','爱因斯坦光电方程'],desc:'光电子的逸出条件与光电管的伏安特性',minutes:'约 5 分钟',question:'增强低于截止频率的光，能否使电子逸出？',model:'光电管教学实验，外加电压为收集极相对光阴极的电压。伏安曲线采用理想化收集模型，非材料实测数据。',formula:'<span>hν = W + K<sub>max</sub></span><span>eU<sub>止</sub> = K<sub>max</sub></span>',statement:'是否发生光电发射由频率与逸出功共同决定。高于截止频率时，比较频率和光强对能量与电子数量的不同影响。'},
- {id:'matterwave',title:'德布罗意波与不确定关系',en:'MATTER WAVES',category:'量子力学初步',tags:['德布罗意波','不确定关系','电子衍射','单缝衍射','多晶薄膜','衍射环'],desc:'电子衍射环与单缝中的横向动量展宽',minutes:'约 7 分钟',question:'把电子限制在更窄的狭缝内，横向动量分布会怎样变化？',model:'电子由静止经 电压 U 加速，采用非相对论近似；单缝只讨论远场角分布。',formula:'<span>λ = h/p</span><span>Δx Δp<sub>x</sub> ≥ ℏ/2</span>',statement:'物质粒子具有波动性。标准差定义的不确定关系限定位置与动量分布；狭缝衍射可直观比较定位尺度与动量展宽。'}
+ {id:'matterwave',title:'德布罗意波与不确定关系',en:'MATTER WAVES',category:'量子力学初步',tags:['德布罗意波','不确定关系','电子衍射','单缝衍射','多晶薄膜','衍射环'],desc:'电子衍射与单缝宽度对横向动量分布的影响',minutes:'约 7 分钟',question:'把电子限制在更窄的狭缝内，横向动量分布会怎样变化？',model:'电子由静止经 电压 U 加速，采用非相对论近似；单缝只讨论远场角分布。',formula:'<span>λ = h/p</span><span>Δx Δp<sub>x</sub> ≥ ℏ/2</span>',statement:'物质粒子具有波动性。标准差定义的不确定关系限定位置与动量分布；狭缝衍射可直观比较定位尺度与动量展宽。'}
 ];
 
 const topics=[
- {id:'gauss',no:'01',title:'高斯定理',en:'GAUSS’S LAW',category:'静电场',tags:['电场强度通量','静电场的高斯定理'],question:'面外电荷移动时，局部电场与净通量会一起改变吗？',desc:'闭合曲面的电通量与对称电场的求解',minutes:'约 6 分钟',
+ {id:'gauss',no:'01',title:'高斯定理',en:'GAUSS’S LAW',category:'静电场',tags:['电场强度通量','静电场的高斯定理'],question:'面外电荷移动时，局部电场与净通量会一起改变吗？',desc:'电通量与对称电荷分布的电场计算',minutes:'约 6 分钟',
   predict:'保持面内电荷不变，移动面外电荷。你预测 P 点场强和净通量各会怎样？',explain:'用“全部电荷”与“面内净电荷”解释观察结果，再举一个通量为零而场非零的例子。',
   
   model:'电场由全部电荷共同决定；净通量只取决于面内净电荷。'},
- {id:'capacitor',no:'02',title:'电容与电容器',en:'CAPACITANCE',category:'静电场中的介质',tags:['电容和电容器'],question:'插入介质后，电容增大；电荷量和电压一定都增大吗？',desc:'电容的几何因素、介质与外部约束',minutes:'约 5 分钟',
+ {id:'capacitor',no:'02',title:'电容与电容器',en:'CAPACITANCE',category:'静电场中的介质',tags:['电容和电容器'],question:'插入介质后，电容增大；电荷量和电压一定都增大吗？',desc:'极板面积、板间距与电介质对电容的影响',minutes:'约 5 分钟',
   predict:'先分别预测：连接恒压电源和断开电源后，继续插入介质，Q、U 如何变化？',explain:'哪一个量由结构和介质决定？哪一个量由外部约束保持不变？请用 C=Q/U 说明。',
   
   model:'理想平行板、线性均匀介质，忽略边缘效应与漏电。介质可覆盖部分面积和部分厚度，以串、并联等效关系计算。装置画法仅为示意。'},
- {id:'ampere',no:'03',title:'磁场的安培环路定理',en:'AMPÈRE’S LAW',category:'稳恒磁场',tags:['磁场的安培环路定理'],question:'怎样根据电流分布的对称性选择安培环路？',desc:'根据电流分布的对称性选择环路，求解磁场',minutes:'约 8 分钟',
+ {id:'ampere',no:'03',title:'磁场的安培环路定理',en:'AMPÈRE’S LAW',category:'稳恒磁场',tags:['磁场的安培环路定理'],question:'怎样根据电流分布的对称性选择安培环路？',desc:'安培环路的选取与磁感应强度的计算',minutes:'约 8 分钟',
   
   model:'真空稳恒磁场。穿过电流按环路绕向与右手螺旋法则取代数和；无限长、密绕与无限大模型仅在所标理想条件下使用。'},
- {id:'particle',no:'04',title:'磁场中的带电粒子',en:'LORENTZ FORCE',category:'磁场对运动电荷的作用',tags:['磁场对运动电荷的作用'],question:'磁场使粒子轨迹弯曲，为什么速率仍可以保持不变？',desc:'入射方向与直线、螺旋、圆周运动',minutes:'约 6 分钟',
+ {id:'particle',no:'04',title:'磁场中的带电粒子',en:'LORENTZ FORCE',category:'磁场对运动电荷的作用',tags:['磁场对运动电荷的作用'],question:'磁场使粒子轨迹弯曲，为什么速率仍可以保持不变？',desc:'初速度方向与匀强磁场中的粒子轨迹',minutes:'约 6 分钟',
   predict:'保持质量、电荷量和磁场不变，初速加倍时，半径与周期分别怎样变化？',explain:'再改变入射角，比较垂直分速度和平行分速度的作用。磁力是否改变粒子的动能？',
   
   model:'匀强磁场沿 +z，|q|=e、m=mₚ。负电荷仍取相同质量，不代表电子。忽略电场、重力、碰撞、辐射及相对论效应。动画慢放并以 T 为时间单位；θ=0 时 T 仅为回旋特征时间，直线运动没有轨道周期。'},
- {id:'bohr',no:'05',title:'氢原子能级',en:'HYDROGEN SPECTRUM',category:'早期量子论',tags:['氢光谱与玻尔氢原子模型','电子排布','主量子数','副量子数','磁量子数','轨道角动量','自旋','壳层结构','洪特规则'],question:'一条谱线的波长，由某个能级的能量决定，还是由能级差决定？',desc:'能级跃迁、四个量子数与原子壳层结构',minutes:'约 5 分钟',
+ {id:'bohr',no:'05',title:'氢原子能级',en:'HYDROGEN SPECTRUM',category:'早期量子论',tags:['氢光谱与玻尔氢原子模型','电子排布','主量子数','副量子数','磁量子数','轨道角动量','自旋','壳层结构','洪特规则'],question:'一条谱线的波长，由某个能级的能量决定，还是由能级差决定？',desc:'能级跃迁、量子数与原子壳层结构',minutes:'约 5 分钟',
   predict:'比较 3→2 与 4→2 两次发射。哪次光子能量更大，波长更短？先说明预测依据。',
   explain:'观察能级差和波长，再解释：为什么高能级越来越密集？负的能级能量表示什么？',
   
@@ -70,7 +70,7 @@ const topics=[
 const probabilityTopic={
  id:'probability',title:'波函数与概率密度',en:'WAVE FUNCTION & PROBABILITY',
  category:'量子力学初步',tags:['波函数','概率密度','波函数的概率解释','一维无限深势阱','区间概率','归一化'],
- desc:'从一维势阱中的位置测量理解概率密度',
+ desc:'一维无限深势阱中粒子的位置概率密度',
  minutes:'约 7 分钟',
  question:'波函数为负的位置，概率密度也会是负的吗？',
  model:'一维无限深势阱中的归一化定态。'
@@ -246,13 +246,13 @@ function preview(id){
  }
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 175" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+s+'</svg>';
 }
-function renderNav(){ $('#topic-count').textContent=topics.length+' 个主题'; $('#topic-nav').innerHTML='<a class="nav-item '+(current==='home'?'active':'')+'" href="#home"><span class="nav-no">⌂</span><span>学习首页<em>选择一个可视化主题</em></span></a>'+topics.map(function(t){return '<a class="nav-item '+(current===t.id?'active':'')+'" href="#'+t.id+'" '+(current===t.id?'aria-current="page"':'')+'><span class="nav-no">'+t.no+'</span><span>'+t.title+'<em>'+t.category+'</em></span></a>';}).join('');}
+function renderNav(){ $('#topic-count').textContent=topics.length+' 个主题'; $('#topic-nav').innerHTML='<a class="nav-item '+(current==='home'?'active':'')+'" href="#home"><span class="nav-no">⌂</span><span>课程首页<em>全部主题</em></span></a>'+topics.map(function(t){return '<a class="nav-item '+(current===t.id?'active':'')+'" href="#'+t.id+'" '+(current===t.id?'aria-current="page"':'')+'><span class="nav-no">'+t.no+'</span><span>'+t.title+'<em>'+t.category+'</em></span></a>';}).join('');}
 function home(){
  $('#topic-nav').scrollTop=0;
  $('#topic-nav').scrollLeft=0;
  const art='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 280" aria-hidden="true"><defs><pattern id="hero-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#e1eaf1" stroke-width=".7"/></pattern></defs><rect x="15" y="8" width="420" height="260" rx="18" fill="url(#hero-grid)"/><ellipse cx="230" cy="135" rx="153" ry="62" transform="rotate(-28 230 135)" fill="none" stroke="#a8c5da" stroke-width="1.3"/><ellipse cx="230" cy="135" rx="102" ry="102" fill="none" stroke="#1763a6" stroke-width="1.2" stroke-dasharray="5 5"/><ellipse cx="230" cy="135" rx="146" ry="61" transform="rotate(35 230 135)" fill="none" stroke="#b6ccd9" stroke-width="1.2"/><circle cx="230" cy="135" r="15" fill="#eaf3fa" stroke="#1763a6"/><text x="230" y="141" font-family="Georgia" font-size="21" text-anchor="middle" fill="#1763a6">+</text><circle cx="337" cy="65" r="6" fill="#c46935"/><circle cx="146" cy="173" r="5" fill="#1763a6"/><path d="M78 220H149M78 213V227M149 213V227" stroke="#9cb3c2" fill="none"/><text x="114" y="244" text-anchor="middle" font-size="22" fill="#708697">模型 · 观察 · 解释</text><text x="425" y="226" text-anchor="end" font-family="Georgia" font-size="28" fill="#1763a6">E = hν</text></svg>';
- $('#main').innerHTML='<section class="home-hero"><div><div class="eyebrow">ELECTROMAGNETISM & MODERN PHYSICS</div><h1>看见变化，<span>理解物理</span></h1><div class="hero-labels"><span>'+topics.length+' 个学习主题</span><span>即时联动</span><span>交互演示</span></div></div><div class="hero-art">'+art.replace(/<text[\s\S]*?<\/text>/g,'')+'</div></section><div class="section-line"><div><h2>选择一个主题，开始观察</h2><small>按主题或物理量查找。</small></div><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="topic-search" type="search" placeholder="搜索主题或问题" aria-label="搜索主题或问题"></label></div><section class="topic-grid" id="topic-grid" aria-label="可视化学习主题"></section>';
- function cards(query){const ts=topics.filter(function(t){return(t.title+t.desc+t.question+t.tags.join('')).toLowerCase().includes(query.toLowerCase());});$('#topic-grid').innerHTML=ts.length?ts.map(function(t){return '<a class="topic-card" href="#'+t.id+'"><div class="card-art">'+preview(t.id)+'</div><div class="card-content"><span class="card-meta">'+t.no+' / '+t.category+'</span><h3>'+t.title+'</h3><p>'+t.desc+'</p><div class="card-bottom"><small></small><span>进入学习 <b>↗</b></span></div></div></a>';}).join(''):'<p class="empty-search">没有匹配的主题。可以试试“通量”“介质”“轨迹”或“能级”。</p>';}
+ $('#main').innerHTML='<section class="home-hero"><div><div class="eyebrow">ELECTROMAGNETISM & MODERN PHYSICS</div><h1>大学物理<span>交互演示</span></h1><div class="hero-labels"><span>'+topics.length+' 个主题</span><span>78 道练习题</span><span>电磁学与近代物理</span></div></div><div class="hero-art">'+art.replace(/<text[\s\S]*?<\/text>/g,'')+'</div></section><div class="section-line"><div><h2>课程内容</h2></div><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="topic-search" type="search" placeholder="按主题或物理量检索" aria-label="按主题或物理量检索"></label></div><section class="topic-grid" id="topic-grid" aria-label="可视化学习主题"></section>';
+ function cards(query){const ts=topics.filter(function(t){return(t.title+t.desc+t.question+t.tags.join('')).toLowerCase().includes(query.toLowerCase());});$('#topic-grid').innerHTML=ts.length?ts.map(function(t){return '<a class="topic-card" href="#'+t.id+'"><div class="card-art">'+preview(t.id)+'</div><div class="card-content"><span class="card-meta">'+t.no+' / '+t.category+'</span><h3>'+t.title+'</h3><p>'+t.desc+'</p><div class="card-bottom"><small></small><span>查看演示 <b>↗</b></span></div></div></a>';}).join(''):'<p class="empty-search">未找到与检索词匹配的主题。</p>';}
  cards('');$('#topic-search').addEventListener('input',function(e){cards(e.target.value);});
 }
 // Slider positions are normalized controls for the drawing. Only the physical relation is shown.
@@ -564,7 +564,7 @@ function renderQuiz(key){
 }
 function lessonIntroduction(t){
  if(t.id==='blackbody')return '<p><strong>黑体辐射</strong>　理想黑体能完全吸收各波长的入射辐射。在热平衡下，它的辐射光谱只由温度决定。</p><p><strong>能量子</strong>　普朗克提出，频率为 ν 的振子以 hν 为基本单位吸收或发射能量。</p>';
- if(t.id==='photoelectric')return '<div class="ph-experiment-title">光电效应实验</div><p>改变照射光的频率、光强和外加电压，观察光电管与电流计示数。先在实验中比较规律，再点击得到结论。</p>';
+ if(t.id==='photoelectric')return '<div class="ph-experiment-title">光电效应实验</div><p>分别改变入射光的频率、光强和外加电压，测量光电流，比较光电管的伏安特性曲线。</p>';
  const entries={
   capacitor:{formula:'<span>C = Q/U</span><span>C₀ = ε₀S/d</span>',text:'电容取决于极板面积、板间距和板间介质。C₀ 为真空平行板电容。'},
   particle:{formula:'<span><span class="vec">F</span> = q<span class="vec">v</span> × <span class="vec">B</span></span>',text:'带电粒子在匀强磁场中只受磁力时，洛伦兹力不做功，粒子的速率保持不变。'},
@@ -618,7 +618,7 @@ function buildLessonSwitch(markup){
 function lesson(t){
  const i=topics.indexOf(t), isGauss=t.id==='gauss',isAmpere=t.id==='ampere',isFieldLaw=isGauss||isAmpere,prefix=isAmpere?'a':'g';
  const model=isFieldLaw?'<aside class="model-panel gauss-conclusion"><h3>观察结论</h3><div id="'+prefix+'-conclusion" class="conclusion-space" aria-live="polite"></div><button class="button reveal-button" id="'+prefix+'-reveal">点击得到结论</button></aside>':'';
- $('#main').innerHTML='<section class="lesson-title"><div><div class="eyebrow">'+t.no+' / '+t.en+'</div><h1>'+t.title+'</h1><p>'+t.desc+'</p></div><div class="lesson-tools"><button class="button" id="save-figure">↓ 保存图示</button></div></section><div id="scene-tabs" class="lesson-switch" role="group" aria-label="切换演示"></div><div class="question-banner theorem-banner" id="lesson-banner">'+lessonIntroduction(t)+'</div><section class="workspace"><div class="visual-panel"><div class="visual-heading"><h2 id="visual-title">物理图像</h2><small id="visual-subtitle">改变参数，观察联动</small></div><div class="science-stage" id="stage"></div><p class="stage-caption" id="stage-caption"></p><div class="legend" id="legend"></div><div class="results" id="results" aria-label="物理关系与变化"></div></div><aside class="control-panel" id="controls" aria-label="模型参数"></aside></section><div class="below-workspace"><section class="study-panel quiz-panel"><div class="study-heading"><h2><button type="button" class="quiz-toggle" id="quiz-toggle" aria-expanded="false" aria-controls="quiz-body"><span class="quiz-entry-icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="18" height="21" rx="3"/><path d="M10 4V2h8v2M9 11h2m3 0h5M9 16h2m3 0h5M9 21h2m3 0h5" stroke-linecap="round"/></svg></span><span class="quiz-entry-copy"><span class="quiz-entry-title">检验理解</span><span class="quiz-entry-desc">3 道题，可逐题核验</span></span><span class="quiz-entry-action"><span id="quiz-hint">点击展开题目</span><span class="quiz-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 7.5 5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button></h2></div><div class="quiz-body" id="quiz-body" hidden></div></section>'+model+'</div><div class="lesson-nav">'+(i?'<a class="button" href="#'+topics[i-1].id+'">← 上一主题</a>':'<a class="button" href="#home">← 学习首页</a>')+(i<topics.length-1?'<a class="button" href="#'+topics[i+1].id+'">下一主题 →</a>':'<a class="button" href="#home">返回学习首页 →</a>')+'</div>';
+ $('#main').innerHTML='<section class="lesson-title"><div><div class="eyebrow">'+t.no+' / '+t.en+'</div><h1>'+t.title+'</h1><p>'+t.desc+'</p></div><div class="lesson-tools"><button class="button" id="save-figure">↓ 保存图示</button></div></section><div id="scene-tabs" class="lesson-switch" role="group" aria-label="切换演示"></div><div class="question-banner theorem-banner" id="lesson-banner">'+lessonIntroduction(t)+'</div><section class="workspace"><div class="visual-panel"><div class="visual-heading"><h2 id="visual-title">物理图像</h2><small id="visual-subtitle">参数调节与图示</small></div><div class="science-stage" id="stage"></div><p class="stage-caption" id="stage-caption"></p><div class="legend" id="legend"></div><div class="results" id="results" aria-label="物理关系与变化"></div></div><aside class="control-panel" id="controls" aria-label="模型参数"></aside></section><div class="below-workspace"><section class="study-panel quiz-panel"><div class="study-heading"><h2><button type="button" class="quiz-toggle" id="quiz-toggle" aria-expanded="false" aria-controls="quiz-body"><span class="quiz-entry-icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="18" height="21" rx="3"/><path d="M10 4V2h8v2M9 11h2m3 0h5M9 16h2m3 0h5M9 21h2m3 0h5" stroke-linecap="round"/></svg></span><span class="quiz-entry-copy"><span class="quiz-entry-title">检验理解</span><span class="quiz-entry-desc">3 道题，可逐题核验</span></span><span class="quiz-entry-action"><span id="quiz-hint">点击展开题目</span><span class="quiz-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 7.5 5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button></h2></div><div class="quiz-body" id="quiz-body" hidden></div></section>'+model+'</div><div class="lesson-nav">'+(i?'<a class="button" href="#'+topics[i-1].id+'">← 上一主题</a>':'<a class="button" href="#home">← 课程首页</a>')+(i<topics.length-1?'<a class="button" href="#'+topics[i+1].id+'">下一主题 →</a>':'<a class="button" href="#home">返回课程首页 →</a>')+'</div>';
 
  if(isFieldLaw){
   const workspace=$('.workspace'),below=$('.below-workspace');
@@ -680,7 +680,7 @@ function attachDrag(choose,move){
  ['pointerup','pointercancel','lostpointercapture'].forEach(function(type){stage.addEventListener(type,stop);});
  return function(){stage.removeEventListener('pointerdown',down);stage.removeEventListener('pointermove',moving);['pointerup','pointercancel','lostpointercapture'].forEach(function(type){stage.removeEventListener(type,stop);});};
 }
-function route(){cleanup();cleanup=function(){};const fragment=location.hash.slice(1),id=fragment==='bohr/quantum'?'bohr':fragment==='efield/continuous'?'efield':fragment;current=topics.some(function(t){return t.id===id;})?id:'home';document.body.classList.toggle('learning-active',current!=='home');$('#main').classList.toggle('learning-lesson',current!=='home');$('#main').classList.toggle('gauss-lesson',current==='gauss'||current==='ampere');$('#main').classList.toggle('ampere-lesson',current==='ampere');$('#main').classList.toggle('photoelectric-lesson',current==='photoelectric');$('#main').classList.toggle('blackbody-lesson',current==='blackbody');$('#main').classList.remove('quantum-lesson');$('#main').classList.toggle('probability-lesson',current==='probability');renderNav();$('#breadcrumb').innerHTML='大学物理 <span>/</span> '+(current==='home'?'学习首页':topics.find(function(t){return t.id===current;}).title);if(current==='home')home();else lesson(topics.find(function(t){return t.id===current;}));window.scrollTo(0,0);}
+function route(){cleanup();cleanup=function(){};const fragment=location.hash.slice(1),id=fragment==='bohr/quantum'?'bohr':fragment==='efield/continuous'?'efield':fragment;current=topics.some(function(t){return t.id===id;})?id:'home';document.body.classList.toggle('learning-active',current!=='home');$('#main').classList.toggle('learning-lesson',current!=='home');$('#main').classList.toggle('gauss-lesson',current==='gauss'||current==='ampere');$('#main').classList.toggle('ampere-lesson',current==='ampere');$('#main').classList.toggle('photoelectric-lesson',current==='photoelectric');$('#main').classList.toggle('blackbody-lesson',current==='blackbody');$('#main').classList.remove('quantum-lesson');$('#main').classList.toggle('probability-lesson',current==='probability');renderNav();$('#breadcrumb').innerHTML='大学物理 <span>/</span> '+(current==='home'?'课程首页':topics.find(function(t){return t.id===current;}).title);if(current==='home')home();else lesson(topics.find(function(t){return t.id===current;}));window.scrollTo(0,0);}
 $('.skip-link').onclick=function(e){e.preventDefault();$('#main').focus();$('#main').scrollIntoView({block:'start'});};
 $('#fullscreen').onclick=function(){if(document.fullscreenElement)document.exitFullscreen().catch(function(){toast('可用浏览器的全屏快捷键。');});else document.documentElement.requestFullscreen().catch(function(){toast('可用浏览器的全屏快捷键。');});};
 window.addEventListener('hashchange',route);
